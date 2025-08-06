@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>राहुल शर्मा | फ्यूचरिस्टिक डिजाइन स्टूडियो</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: rgba(0, 210, 255, 0.8);
+            --secondary: rgba(138, 43, 226, 0.8);
+            --accent: rgba(255, 255, 255, 0.1);
+            --text: rgba(255, 255, 255, 0.9);
+            --text-light: rgba(255, 255, 255, 0.7);
+            --bg: #0a0a0a;
+            --glass: rgba(20, 20, 20, 0.4);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glass-highlight: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(0, 210, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 100%;
+            padding: 0 20px;
+            margin: 0 auto;
+        }
+
+        /* Glass Morphism Styles */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent);
+        }
+
+        .liquid-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .liquid-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.03) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: rotate(30deg);
+            animation: liquidFlow 8s infinite linear;
+        }
+
+        @keyframes liquidFlow {
+            0% { transform: translateY(-100%) rotate(30deg); }
+            100% { transform: translateY(100%) rotate(30deg); }
+        }
+
+        /* Header Styles */
+        header {
+            padding: 40px 0 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .profile {
+            margin-bottom: 25px;
+        }
+
+        .profile-img-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid transparent;
+            background: linear-gradient(135deg, var(--primary), var(--secondary)) border-box;
+            padding: 3px;
+            box-shadow: 
+                0 0 20px rgba(0, 210, 255, 0.3),
+                0 0 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .profile-name {
+            font-size: 2rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        .profile-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 400;
+        }
+
+        /* Contact Info */
+        .contact-info {
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        .contact-icon {
+            margin-right: 12px;
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            color: #111;
+            background: transparent;
+        }
+
+        .btn-primary::before {
+            opacity: 1;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline::before {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+        }
+
+        .btn-outline:hover::before {
+            opacity: 1;
+        }
+
+        .btn-outline:hover {
+            color: #111;
+            border-color: transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        /* Social Links */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: #111;
+            box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 30px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            border-radius: 2px;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--glass-highlight);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .service-icon {
+            color: var(--primary);
+            margin-right: 15px;
+            font-size: 1.4rem;
+            margin-top: 3px;
+        }
+
+        .service-content h4 {
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .service-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Testimonials */
+        .testimonial {
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--glass-highlight);
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--secondary), var(--primary));
+        }
+
+        .client-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .client-title {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .rating {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Portfolio */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 200px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 15px;
+            color: white;
+        }
+
+        /* Map Container */
+        .map-container {
+            height: 250px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Payment Methods */
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .payment-method {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .payment-method i {
+            margin-right: 8px;
+            color: var(--primary);
+        }
+
+        /* Working Hours */
+        .working-hours {
+            display: grid;
+            gap: 12px;
+        }
+
+        .day {
+            display: flex;
+            justify-content: space-between;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+
+        /* Awards */
+        .awards {
+            display: grid;
+            gap: 15px;
+        }
+
+        .award {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+
+        .award-icon {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-right: 15px;
+        }
+
+        .award-content h4 {
+            margin-bottom: 5px;
+        }
+
+        .award-content p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Newsletter */
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-input {
+            padding: 14px 18px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 210, 255, 0.2);
+        }
+
+        /* QR Code */
+        .qr-code {
+            text-align: center;
+            margin: 25px 0;
+        }
+
+        .qr-code img {
+            width: 160px;
+            height: 160px;
+            background-color: white;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        /* Share Buttons */
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .share-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            background: var(--glass);
+            backdrop-filter: blur(5px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .whatsapp:hover {
+            background: #25D366;
+            transform: translateY(-5px);
+        }
+
+        .facebook:hover {
+            background: #3b5998;
+            transform: translateY(-5px);
+        }
+
+        .twitter:hover {
+            background: #1DA1F2;
+            transform: translateY(-5px);
+        }
+
+        .linkedin:hover {
+            background: #0077B5;
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            background: rgba(10, 10, 10, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .footer-links {
+            margin-top: 15px;
+        }
+
+        .footer-links a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+            text-decoration: underline;
+        }
+
+        /* Floating Elements */
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Responsive Adjustments */
+        @media (min-width: 480px) {
+            .services-grid,
+            .portfolio-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 750px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="profile">
+                <div class="profile-img-container floating">
+                    <img src="model ai.JPG" alt="Profile Photo" class="profile-img" id="profileImg">
+                </div>
+                <h1 class="profile-name">राहुल शर्मा</h1>
+                <p class="profile-title">फ्यूचरिस्टिक डिजाइन एक्सपर्ट</p>
+            </div>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt contact-icon"></i>
+                    <span>+91 98765 43210</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope contact-icon"></i>
+                    <span>contact@example.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <span>मुंबई, महाराष्ट्र</span>
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="tel:+919876543210" class="btn btn-primary">
+                    <i class="fas fa-phone"></i> कॉल करें
+                </a>
+                <a href="https://wa.me/919876543210" class="btn btn-outline">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fab fa-behance"></i></a>
+            </div>
+        </header>
+        
+        <section class="section">
+            <h2 class="section-title">मेरे बारे में</h2>
+            <div class="glass-card liquid-effect">
+                <div class="content-card" style="padding: 25px;">
+                    <p>मैं एक फ्यूचरिस्टिक डिजाइन स्पेशलिस्ट हूं जो नवीनतम टेक्नोलॉजी और डिजाइन ट्रेंड्स का उपयोग करता है। मेरी विशेषज्ञता इमर्सिव यूजर एक्सपीरियंस, ग्लास मॉर्फिज्म डिजाइन और इंटरएक्टिव विजुअल कम्युनिकेशन में है।</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">मेरी सेवाएं</h2>
+            <div class="services-grid">
+                <div class="glass-card">
+                    <div class="service-item">
+                        <i class="fas fa-vr-cardboard service-icon"></i>
+                        <div class="service-content">
+                            <h4>AR/VR डिजाइन</h4>
+                            <p>इमर्सिव एक्सपीरियंस सोल्यूशंस</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="service-item">
+                        <i class="fas fa-cube service-icon"></i>
+                        <div class="service-content">
+                            <h4>3D मॉडलिंग</h4>
+                            <p>हाई-एंड विजुअलाइजेशन</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="service-item">
+                        <i class="fas fa-mobile service-icon"></i>
+                        <div class="service-content">
+                            <h4>UI/UX डिजाइन</h4>
+                            <p>फ्यूचरिस्टिक इंटरफेस</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="service-item">
+                        <i class="fas fa-robot service-icon"></i>
+                        <div class="service-content">
+                            <h4>AI जनरेटेड आर्ट</h4>
+                            <p>इनोवेटिव विजुअल कंटेंट</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="service-item">
+                        <i class="fas fa-hologram service-icon"></i>
+                        <div class="service-content">
+                            <h4>होलोग्राफिक डिजाइन</h4>
+                            <p>नए युग की प्रस्तुतियाँ</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="service-item">
+                        <i class="fas fa-atom service-icon"></i>
+                        <div class="service-content">
+                            <h4>मोशन ग्राफिक्स</h4>
+                            <p>डायनामिक विजुअल्स</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">ग्राहक प्रतिक्रिया</h2>
+            <div class="glass-card">
+                <div class="content-card" style="padding: 25px;">
+                    <div class="testimonial">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p>"राहुल ने हमारे मेटावर्स प्रोजेक्ट के लिए अद्भुत 3D डिजाइन किए। उनका फ्यूचरिस्टिक दृष्टिकोण अद्वितीय है।"</p>
+                        <div class="client-name">राजीव मेहता</div>
+                        <div class="client-title">CTO, टेक्नोविजन</div>
+                    </div>
+                    
+                    <div class="testimonial">
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p>"हमारे AR ऐप के लिए उनके डिजाइन ने यूजर एंगेजमेंट को 300% बढ़ा दिया।"</p>
+                        <div class="client-name">नीता कपूर</div>
+                        <div class="client-title">प्रोडक्ट मैनेजर</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">मेरा कार्य</h2>
+            <div class="portfolio-grid">
+                <div class="glass-card">
+                    <div class="portfolio-item">
+                        <img src="3D Design.jpg" alt="3D Design" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h4>3D डिजाइन</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="portfolio-item">
+                        <img src="AR Experience.jpg" alt="AR Experience" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h4>AR एक्सपीरियंस</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card">
+                    <div class="portfolio-item">
+                        <img src="Futuristic UI.jpg" alt="Futuristic UI" class="portfolio-img">
+                        <div class="portfolio-overlay">
+                            <h4>फ्यूचरिस्टिक UI</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 20px;">
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-eye"></i> पूरा पोर्टफोलियो देखें
+                </a>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">मेरा स्थान</h2>
+            <div class="glass-card">
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3771.715436157079!2d72.83286431537719!3d19.052722457900947!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c8df0e7ec2fd%3A0xac735f2a1c48e3f!2sGateway%20Of%20India%20Mumbai!5e0!3m2!1sen!2sin!4v1624455356781!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                <div style="text-align: center; padding: 0 25px 25px;">
+                    <a href="https://goo.gl/maps/xyz" class="btn btn-outline">
+                        <i class="fas fa-directions"></i> दिशा-निर्देश प्राप्त करें
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">भुगतान विकल्प</h2>
+            <div class="glass-card">
+                <div class="content-card" style="padding: 25px;">
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <i class="fa-brands fa-cc-amazon-pay"></i> amazon pay
+                        </div>
+                        <div class="payment-method">
+                            <i class="fab fa-google-pay"></i> Google Pay
+                        </div>
+                        <div class="payment-method">
+                            <i class="fas fa-rupee-sign"></i> UPI
+                        </div>
+                    </div>
+                    <p style="text-align: center; margin-top: 15px; color: var(--text-light); font-size: 0.9rem;">UPI ID: yourname@upi</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2 class="section-title">संपर्क करें</h2>
+            <div class="glass-card liquid-effect">
+                <div class="content-card" style="padding: 25px; text-align: center;">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://example.com" alt="QR Code">
+                        <p style="margin-top: 15px;">स्कैन करके संपर्क सूचना सेव करें</p>
+                    </div>
+                    
+                    <div class="share-buttons">
+                        <div class="share-btn whatsapp" onclick="shareViaWhatsApp()">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <div class="share-btn facebook" onclick="shareViaFacebook()">
+                            <i class="fab fa-facebook-f"></i>
+                        </div>
+                        <div class="share-btn twitter" onclick="shareViaTwitter()">
+                            <i class="fab fa-twitter"></i>
+                        </div>
+                        <div class="share-btn linkedin" onclick="shareViaLinkedIn()">
+                            <i class="fab fa-linkedin-in"></i>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-outline" onclick="copyToClipboard()">
+                            <i class="fas fa-link"></i> लिंक कॉपी करें
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer>
+            <p>© 2023 राहुल शर्मा फ्यूचरिस्टिक डिजाइन स्टूडियो. सर्वाधिकार सुरक्षित।</p>
+            <div class="footer-links">
+                <a href="#">गोपनीयता नीति</a>
+                <a href="#">उपयोग की शर्तें</a>
+                <a href="mailto:contact@example.com">संपर्क करें</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Profile image click
+        document.getElementById('profileImg').addEventListener('click', function() {
+            alert('प्रोफाइल इमेज को बड़ा देखने के लिए क्लिक करें');
+        });
+        
+        // Share functions
+        function shareViaWhatsApp() {
+            const text = "राहुल शर्मा - फ्यूचरिस्टिक डिजाइन एक्सपर्ट\nफोन: +91 98765 43210\nवेबसाइट: https://example.com";
+            const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+            window.open(url, '_blank');
+        }
+        
+        function shareViaFacebook() {
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`;
+            window.open(url, '_blank');
+        }
+        
+        function shareViaTwitter() {
+            const text = "राहुल शर्मा - फ्यूचरिस्टिक डिजाइन सेवाएं देखें:";
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(window.location.href)}`;
+            window.open(url, '_blank');
+        }
+        
+        function shareViaLinkedIn() {
+            const url = `https://www.linkedin.com/shareArticle?mini=true&url=${encodeURIComponent(window.location.href)}&title=राहुल शर्मा - फ्यूचरिस्टिक डिजाइनर&summary=अत्याधुनिक डिजाइन और टेक्नोलॉजी समाधान`;
+            window.open(url, '_blank');
+        }
+        
+        function copyToClipboard() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                alert('लिंक क्लिपबोर्ड पर कॉपी हो गया!');
+            });
+        }
+        
+        // Portfolio button
+        document.querySelector('.btn-primary').addEventListener('click', function(e) {
+            if (e.target.href === '#') {
+                e.preventDefault();
+                alert('पोर्टफोलियो पेज खोला जाएगा');
+            }
+        });
+
+        // Add liquid effect to all glass cards
+        document.querySelectorAll('.glass-card').forEach((card, index) => {
+            // Add delay to animation for staggered effect
+            card.querySelector('.liquid-effect').style.animationDelay = `${index * 0.5}s`;
+        });
+    </script>
+</body>
+</html>
